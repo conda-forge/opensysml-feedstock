@@ -52,6 +52,8 @@ if IS_WIN:
         "a_child_that_hangs_after_closing_stdout_is_killed",
         # 0.11.0: more unix path assumptions in regex
         "expand_sources_refuses_a_directory_without_model_files",
+        # 0.14.0: more unix process assumptions
+        "TestAServiceThatDoesNotAnswer",
     ]
 
 PYTEST_K = f"""not ({" or ".join(["not-a-test", *SKIPS])})"""
