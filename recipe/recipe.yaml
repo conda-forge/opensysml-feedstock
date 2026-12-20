@@ -26,7 +26,7 @@ context:
   go_cmd_licenses: ${{ go_mod }}/cmd/THE_CMD/library_licenses/**
   # python
   py_dir: ${{ go_mod }}/client/python
-  python_check_max: "3.14"
+  python_check_max: "3.15"
   py_grpcio_min: "1.83.0"
   py_protobuf_min: "7.35.1"
   pip_install: pip install . --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
