@@ -7,7 +7,7 @@ context:
   # platform
   export: ${{ "export" if unix else "set" }}
   cat: ${{ "cat" if unix else "" }}
-  grep: ${{ "grep -iE " if unix else "findstr /r /c:" }}
+  grep: '${{ "grep -iE " if unix else "findstr /r /c:" }}'
   slash: ${{ "/" if unix else "\\" }}
   # test
   grep_version: ${{ grep }}${{ version | replace(".", "\\.") }}
