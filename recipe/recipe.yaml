@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.14.0"
+  version: "0.14.1"
   summary: Open Source SysML v2 Implementation in Go
   # platform
   export: ${{ "export" if unix else "set" }}
@@ -42,11 +42,15 @@ recipe:
   version: ${{ version }}
 
 source:
-  url: https://${{ go_mod }}/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 4ae5ab9cc177901f1d673829f7a60a83172dd4fb1b7c67eeb359e85ebf2bd757
-  target_directory: ${{ go_mod }}
-  patches:
-    - 0000-conda-sysml-grpc-path.patch
+  # not used during build, but provides the autotick bot better data, without nightly tags
+  - url: https://files.pythonhosted.org/packages/source/o/opensysml/opensysml-${{ version }}.tar.gz
+    sha256: 087750446d894c92691c3862110ed52acbd361481dc1ce7ca35b5625dfb1bf16
+    target_directory: _sdist
+  - url: https://${{ go_mod }}/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 7b594badccbf3f6ed7acf9bf72e6ee8cc85743492b67be369768442c030d140e
+    target_directory: ${{ go_mod }}
+    patches:
+      - 0000-conda-sysml-grpc-path.patch
 
 build:
   number: 0
